@@ -18,7 +18,7 @@ This project uses a mixed-integer linear program (MILP) to optimize an undergrad
    source .venv/bin/activate
    ```
 
-3. Install the dependencies and start Jupyter:
+3. Install the dependencies and run the final integrated model:
 
    ```bash
    python -m pip install -r requirements.txt
@@ -27,15 +27,18 @@ This project uses a mixed-integer linear program (MILP) to optimize an undergrad
 
 4. Run the notebook cells in order.
 
-Generated schedules, summaries, and Gurobi model files are written to `data/`. If the model is infeasible, its IIS diagnostic is written there as `infeasible_model.ilp`.
+The final model writes schedules, summaries, and Gurobi files to `output/`. To review the three independently developed formulations, open `notebooks/contributor_model_formulations.ipynb`; its generated files are kept separately in `output/contributor_models/`.
 
 ## Project structure
 
 ```text
 .
-├── main.ipynb          # Optimization model and interactive dashboard
-├── requirements.txt    # Python dependencies
-└── data/               # Generated schedules and solver artifacts
+├── main.ipynb                              # Final combined model and dashboard
+├── notebooks/
+│   └── contributor_model_formulations.ipynb # Original contributor formulations
+├── output/                                 # Final-model generated files
+│   └── contributor_models/                 # Contributor-model generated files
+└── requirements.txt                        # Python dependencies
 ```
 
 ## Main features
@@ -45,4 +48,3 @@ Generated schedules, summaries, and Gurobi model files are written to `data/`. I
 - Cyclic continuous-sleep constraints
 - Sensitivity and post-optimality analysis
 - Interactive time-allocation and constraint feedback
-

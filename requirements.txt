@@ -1,3 +1,4 @@
 gurobipy
 ipywidgets
 notebook
+pandas
