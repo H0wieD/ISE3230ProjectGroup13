@@ -1,0 +1,48 @@
+# A Mixed-Integer Linear Programming Framework for Optimal Student Scheduling
+
+ISE 3230: Systems Modeling and Optimization for Analytics
+
+**Contributors:** Amrithaa Ashok Kumar, Chavel Andoh, and Howie Dao (Group 13)
+
+## Overview
+
+This project uses a mixed-integer linear program (MILP) to optimize an undergraduate student's schedule within a 168-hour week. It balances academics, employment, extracurricular activities, and personal well-being. The notebook also includes an interactive allocation dashboard.
+
+## Run the project
+
+1. Install Python 3 and obtain a valid [Gurobi license](https://www.gurobi.com/academia/academic-program-and-licenses/).
+2. Create and activate a virtual environment:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. Install the dependencies and start Jupyter:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   jupyter notebook main.ipynb
+   ```
+
+4. Run the notebook cells in order.
+
+Generated schedules, summaries, and Gurobi model files are written to `data/`. If the model is infeasible, its IIS diagnostic is written there as `infeasible_model.ilp`.
+
+## Project structure
+
+```text
+.
+├── main.ipynb          # Optimization model and interactive dashboard
+├── requirements.txt    # Python dependencies
+└── data/               # Generated schedules and solver artifacts
+```
+
+## Main features
+
+- Binary hourly activity assignments and configurable commitments
+- Linear and piecewise-linear objectives
+- Cyclic continuous-sleep constraints
+- Sensitivity and post-optimality analysis
+- Interactive time-allocation and constraint feedback
+

@@ -1,0 +1,10 @@
+Activity,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday,Sunday,Weekly Total
+class,3,3,3,3,3,0,0,15
+study,8,9,5,1,1,11,10,45
+sleep,8,2,8,10,15,8,9,60
+work,0,5,0,5,0,0,0,10
+extra,0,0,3,0,0,0,0,3
+social,1,1,1,1,1,1,1,7
+personal,3,3,3,3,3,3,3,21
+free,1,1,1,1,1,1,1,7
+Total,24,24,24,24,24,24,24,168
