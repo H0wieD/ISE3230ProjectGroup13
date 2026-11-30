@@ -48,3 +48,17 @@ The final model writes schedules, summaries, and Gurobi files to `output/`. To r
 - Cyclic continuous-sleep constraints
 - Sensitivity and post-optimality analysis
 - Interactive time-allocation and constraint feedback
+
+
+## Post-optimality analysis (Report Sections 5.3–5.4)
+`run_scenarios.py` reruns the final model under 32 scenarios, each changing one input from the baseline profile: class hours and study ratio, work hours and availability, club meeting hours, nightly sleep range, objective weights, and the linear vs. piecewise objective.
+
+Run: `pip install gurobipy` (the free license is enough), then `python run_scenarios.py` (~5 seconds).
+
+Output (saved in `results/`):
+- `all_results.csv`: every scenario in one table
+- `5_3_1_class_study.csv` … `5_4_piecewise.csv`: one table per report section
+- `fig_*.png`: the Section 5 figures
+- `schedule_baseline.*` / `schedule_piecewise.*`: optimal hourly schedules
+
+- 
