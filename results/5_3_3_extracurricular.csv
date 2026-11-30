@@ -1,0 +1,5 @@
+section,scenario,status,Z,Z_baseline_weights,gap_%,solve_s,class,study,sleep,work,extra,social,personal,free
+5.3.3,0 club meeting hrs,optimal,393.0,393,0.0,0.28,15,45,63,10,0,7,21,7
+5.3.3,3 club meeting hrs,optimal,390.0,390,0.0,0.14,15,45,60,10,3,7,21,7
+5.3.3,6 club meeting hrs,optimal,387.0,387,0.0,0.07,15,45,57,10,6,7,21,7
+5.3.3,9 club meeting hrs,optimal,384.0,384,0.0,0.06,15,45,54,10,9,7,21,7

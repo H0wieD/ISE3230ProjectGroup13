@@ -1,0 +1,9 @@
+section,scenario,status,Z,Z_baseline_weights,gap_%,solve_s,class,study,sleep,work,extra,social,personal,free
+5.3.1,"9 class hrs, r=2",optimal,367.0,367,0.0,0.45,9,27,63,10,10,20,21,8
+5.3.1,"9 class hrs, r=3",optimal,367.0,367,0.0,1.85,9,27,63,10,10,20,22,7
+5.3.1,"12 class hrs, r=2",optimal,381.0,381,0.0,0.26,12,36,63,10,9,10,21,7
+5.3.1,"12 class hrs, r=3",optimal,381.0,381,0.0,0.51,12,36,63,10,8,11,21,7
+5.3.1,"15 class hrs, r=2",optimal,390.0,390,0.0,0.14,15,45,60,10,3,7,21,7
+5.3.1,"15 class hrs, r=3",optimal,390.0,390,0.0,0.16,15,45,60,10,3,7,21,7
+5.3.1,"18 class hrs, r=2",optimal,389.0,389,0.0,0.05,18,53,49,10,3,7,21,7
+5.3.1,"18 class hrs, r=3",infeasible,,,,0.0,,,,,,,,

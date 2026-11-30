@@ -1,0 +1,6 @@
+section,scenario,status,Z,Z_baseline_weights,gap_%,solve_s,class,study,sleep,work,extra,social,personal,free
+5.3.5,"Baseline (4,3,2,2,1)",optimal,390.0,390,0.0,0.14,15,45,60,10,3,7,21,7
+5.3.5,"Study-focused (6,3,1,1,1)",optimal,470.0,390,0.0,0.15,15,45,60,10,3,7,21,7
+5.3.5,"Sleep-focused (4,5,2,2,1)",optimal,513.0,387,0.0,0.14,15,42,63,10,3,7,21,7
+5.3.5,"Well-being (3,4,2,3,1)",optimal,415.0,365,0.0,0.23,15,31,63,10,3,18,21,7
+5.3.5,"Equal (2,2,2,2,2)",optimal,250.0,383,0.0,0.05,15,45,53,10,10,7,21,7

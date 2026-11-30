@@ -1,0 +1,5 @@
+section,scenario,status,Z,Z_baseline_weights,gap_%,solve_s,class,study,sleep,work,extra,social,personal,free
+5.4,"Linear, r=2",optimal,390.0,390,0.0,0.14,15,45,60,10,3,7,21,7
+5.4,"Piecewise, r=2",optimal,347.0,386,0.0,0.16,15,45,56,10,7,7,21,7
+5.4,"Linear, r=3",optimal,390.0,390,0.0,0.18,15,45,60,10,3,7,21,7
+5.4,"Piecewise, r=3",optimal,347.0,386,0.0,0.05,15,45,56,10,5,9,21,7
