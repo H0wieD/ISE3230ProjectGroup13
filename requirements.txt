@@ -1,4 +1,5 @@
 gurobipy
 ipywidgets
+matplotlib
 notebook
 pandas

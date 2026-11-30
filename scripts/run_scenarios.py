@@ -3,15 +3,15 @@ ISE 3230 - Group 13
 Post-optimality analysis: runs every Section 5.3 and 5.4 scenario with the
 group's final formulation and saves CSV tables + PNG figures for the report.
 
-Output (all in the folder results/):
-  all_results.csv                    every scenario in one table
-  5_3_1_class_study.csv  ... 5_4_piecewise.csv   one table per report section
-  fig_5_3_1_class_study.png ...      stacked-bar figure per section
-  schedule_baseline.csv / .png       hourly schedule, linear objective
-  schedule_piecewise.csv / .png      hourly schedule, piecewise objective
+Output (under the project-level results/ folder):
+  tables/all_results.csv                         every scenario in one table
+  tables/5_3_1_class_study.csv ... 5_4_piecewise.csv
+  figures/fig_5_3_1_class_study.png ...          stacked-bar figures
+  schedules/schedule_baseline.csv / .png         linear-objective schedule
+  schedules/schedule_piecewise.csv / .png        piecewise-objective schedule
 """
 import csv
-import os
+from pathlib import Path
 
 import gurobipy as gp
 from gurobipy import GRB
@@ -21,8 +21,13 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
 from matplotlib.patches import Patch
 
-OUT = "results"
-os.makedirs(OUT, exist_ok=True)
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RESULTS_DIR = PROJECT_ROOT / "results"
+TABLES_DIR = RESULTS_DIR / "tables"
+FIGURES_DIR = RESULTS_DIR / "figures"
+SCHEDULES_DIR = RESULTS_DIR / "schedules"
+for directory in (TABLES_DIR, FIGURES_DIR, SCHEDULES_DIR):
+    directory.mkdir(parents=True, exist_ok=True)
 
 D = range(7)
 T = range(24)
@@ -237,7 +242,7 @@ def write_csv(path, rs):
         wr.writeheader()
         wr.writerows(rs)
 
-write_csv(f'{OUT}/all_results.csv', rows)
+write_csv(TABLES_DIR / 'all_results.csv', rows)
 SECTION_FILES = {'5.3.1': '5_3_1_class_study', '5.3.2': '5_3_2_employment',
                  '5.3.3': '5_3_3_extracurricular', '5.3.4': '5_3_4_sleep',
                  '5.3.5': '5_3_5_weights', '5.4': '5_4_piecewise'}
@@ -248,7 +253,7 @@ SECTION_TITLES = {'5.3.1': 'Class hours and study ratio',
                   '5.3.5': 'Objective weights',
                   '5.4': 'Linear vs. diminishing-returns objective'}
 for sec, fname in SECTION_FILES.items():
-    write_csv(f'{OUT}/{fname}.csv', [r for r in rows if r['section'] == sec])
+    write_csv(TABLES_DIR / f'{fname}.csv', [r for r in rows if r['section'] == sec])
 
 
 # ------------------------------------------------------------
@@ -295,7 +300,7 @@ for sec, fname in SECTION_FILES.items():
               ncol=8, fontsize=7, frameon=False, loc='lower left',
               bbox_to_anchor=(0, 1.0), handlelength=1.2, columnspacing=1.0)
     fig.tight_layout()
-    fig.savefig(f'{OUT}/fig_{fname}.png', dpi=200, bbox_inches='tight')
+    fig.savefig(FIGURES_DIR / f'fig_{fname}.png', dpi=200, bbox_inches='tight')
     plt.close(fig)
 
 # Hourly schedule heatmaps (5.2 and 5.4)
@@ -304,7 +309,7 @@ for label, sched in schedules.items():
     if sched is None:
         continue
     tag = 'baseline' if label.startswith('Linear') else 'piecewise'
-    with open(f'{OUT}/schedule_{tag}.csv', 'w', newline='') as f:
+    with open(SCHEDULES_DIR / f'schedule_{tag}.csv', 'w', newline='') as f:
         wr = csv.writer(f)
         wr.writerow(['Hour'] + days)
         wr.writerows([[f'{t:02d}:00'] + sched[t] for t in T])
@@ -324,7 +329,7 @@ for label, sched in schedules.items():
               ncol=4, fontsize=7.5, frameon=False, loc='upper center',
               bbox_to_anchor=(0.5, -0.04))
     fig.tight_layout()
-    fig.savefig(f'{OUT}/schedule_{tag}.png', dpi=200, bbox_inches='tight')
+    fig.savefig(SCHEDULES_DIR / f'schedule_{tag}.png', dpi=200, bbox_inches='tight')
     plt.close(fig)
 
-print(f"\nDone. Tables and figures saved in the '{OUT}' folder.")
+print(f"\nDone. Scenario outputs saved under '{RESULTS_DIR}'.")
